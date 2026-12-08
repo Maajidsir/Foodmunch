@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food Munch – Order Online</title>
+<meta name="claude:search" content="Online ordering menu for Food Munch, a pizza, burger and fast food cafe in Malegaon. Browse pizzas, burgers, sandwiches, tortillas, fries, drinks and combos, add items to a cart, choose delivery or dine-in, and send the order on WhatsApp. Dark food-menu look with a yellow accent, like a restaurant ordering app.">
+<style>
+:root{--bg:#fbf6ea;--card:#fff;--tx:#1c1b18;--mu:#6b665a;--ac:#e8a800;--acx:#1c1b18;--rd:#d8352a;--ln:#e8dfc8;--gr:#1fa855;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1d1d1d;--tx:#f3efe4;--mu:#a49f92;--ac:#ffd21f;--acx:#121212;--rd:#ff6b5e;--ln:#2e2e2e}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1d1d1d;--tx:#f3efe4;--mu:#a49f92;--ac:#ffd21f;--acx:#121212;--rd:#ff6b5e;--ln:#2e2e2e}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.35;padding-bottom:90px}
+header{text-align:center;padding:20px 16px 8px}
+h1{margin:0;font-size:34px;letter-spacing:-1px}h1 span{color:var(--ac)}
+.tag{color:var(--mu);margin:4px 0 0;font-size:14px}
+.st{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--ln)}
+.st.o{color:var(--gr)}.st.c{color:var(--rd)}
+.hb{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.hb a{padding:9px 16px;border-radius:10px;font-weight:700;text-decoration:none;font-size:14px}
+.c1{background:var(--rd);color:#fff}.c2{background:#25d366;color:#0b2e16}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 12px 6px;border-bottom:1px solid var(--ln)}
+input,select,textarea{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:16px;font-family:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.chips button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+main{max-width:680px;margin:0 auto;padding:0 12px}
+section{margin-top:22px}
+h2{font-size:20px;margin:0 0 8px;padding-left:10px;border-left:5px solid var(--ac)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--ln)}
+.row:first-child{border-top:0}
+.nm{flex:1;font-size:15px}
+.pb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pb button{border:1.5px solid var(--ac);background:transparent;color:var(--tx);border-radius:10px;padding:7px 9px;font-size:13px;font-weight:700;min-width:62px}
+.pb button:active{background:var(--ac);color:var(--acx)}
+.pb button.in{background:var(--ac);color:var(--acx)}
+.pb button:disabled{border-color:var(--ln);color:var(--mu);font-weight:400}
+.combo{display:flex;justify-content:space-between;gap:12px;padding:14px;background:var(--ac);color:var(--acx);border-radius:14px;margin-bottom:10px}
+.combo h3{margin:0 0 4px;font-size:16px}.combo p{margin:0 0 8px;font-size:14px}
+.combo button{border:0;background:var(--acx);color:var(--ac);padding:8px 16px;border-radius:10px;font-weight:700}
+.combo .p{font-size:28px;font-weight:800;align-self:center}
+.empty{text-align:center;color:var(--mu);padding:30px;display:none}
+.cb{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--ln);display:none;z-index:6}
+.cb button{width:100%;padding:14px;border:0;border-radius:12px;background:var(--rd);color:#fff;font-size:16px;font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:none}
+.sh{position:absolute;left:0;right:0;bottom:0;max-height:94%;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px));max-width:680px;margin:0 auto}
+.sh h3{margin:0 0 10px;font-size:20px;display:flex;justify-content:space-between}
+.x{border:0;background:var(--card);color:var(--tx);border-radius:50%;width:34px;height:34px;font-size:18px}
+.ln{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.ln .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.ln .b{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--mu)}
+.q{display:flex;align-items:center;gap:10px}.q button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ac);background:transparent;color:var(--tx);font-size:18px;font-weight:700}
+.q b{min-width:18px;text-align:center;color:var(--tx)}
+.ln label{display:flex;gap:6px;align-items:center}.ln input[type=checkbox]{width:auto}
+.tg{display:flex;gap:8px;margin:12px 0}
+.tg button{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font-weight:700;font-size:15px}
+.tg button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.f{display:grid;gap:8px;margin-bottom:10px}
+.sum{display:flex;justify-content:space-between;font-size:15px;margin:4px 0}.sum.tt{font-size:19px;font-weight:800}
+.warn{color:var(--rd);font-size:14px;font-weight:600;margin:6px 0}
+.go{width:100%;padding:14px;border:0;border-radius:12px;background:#25d366;color:#0b2e16;font-size:16px;font-weight:800;margin-top:8px}
+.go:disabled{opacity:.45}
+a.up{display:block;text-align:center;padding:12px;border-radius:12px;border:1.5px solid var(--ac);color:var(--tx);text-decoration:none;font-weight:700;margin-top:8px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:22px 12px}
+</style>
+</head>
+<body>
+<header>
+<h1>food<span>Munch</span></h1>
+<p class="tag">Delicious Pizza &amp; Juicy Burgers · Delivery &amp; Dine-in</p>
+<span class="st" id="st"></span>
+<div class="hb"><a class="c1" href="tel:+919923002470">📞 Call</a><a class="c2" href="https://wa.me/919923002470">WhatsApp</a></div>
+</header>
+<div class="bar">
+<input id="q" type="search" placeholder="Search pizza, burger, fries…" aria-label="Search menu">
+<div class="chips" id="chips"></div>
+</div>
+<main id="m"></main>
+<p class="empty" id="e">No items found.</p>
+<footer>Chakki Wali Galli, Islampura, Malegaon 423203<br>Open 3 PM – 2 AM · Home delivery on orders ₹250 and above<br>Extra cheese: S +20 · M +30 · L +50</footer>
+<div class="cb" id="cb"><button id="cbb"></button></div>
+<div class="ov" id="ov"><div class="sh">
+<h3><span>Your Order</span><button class="x" id="cx" aria-label="Close">✕</button></h3>
+<div id="lines"></div>
+<div class="tg"><button id="m1" class="on">🛵 Delivery</button><button id="m2">🍽️ Dine-in</button></div>
+<div class="f">
+<input id="nm" placeholder="Your name" autocomplete="name">
+<input id="ph" type="tel" placeholder="Phone number" autocomplete="tel">
+<textarea id="ad" rows="2" placeholder="Full delivery address"></textarea>
+<input id="tb" placeholder="Table number (if known)">
+<input id="nt" placeholder="Note (optional)">
+<select id="pay"><option>Cash</option><option>UPI</option></select>
+</div>
+<div id="sum"></div>
+<div class="warn" id="wn"></div>
+<button class="go" id="go">Send Order on WhatsApp</button>
+<a class="up" id="up" style="display:none">Pay via UPI app</a>
+</div></div>
+<script>
+var CFG={wa:"919923002470",upi:"9923002470@nyes",min:250};
+var P=["S","M","L"],N=null,CH={S:20,M:30,L:50};
+var D=[
+{n:"Combo Offers",combo:[["Budget Combo",149,"Small Ch. Pizza + French Fries + Soda"],["Special Combo",239,"Medium Ch. Pizza + Ch. Cheese Burger + French Fries + Soda"]]},
+{n:"Veg Pizza",c:P,i:[["Veg Pizza",70,110,220],["Plain Cheese Pizza",70,110,220],["Margherita Pizza",70,110,220],["Corn Deluxe Pizza",80,120,220],["Veg Schezwan",80,120,220],["Veg Tandoori Pizza",80,120,220],["Creami Cheese Pizza",80,130,240]]},
+{n:"Paneer Pizza",c:P,i:[["Paneer Pizza",80,120,220],["Peri Peri Paneer Pizza",90,130,240],["Paneer Schezwan Pizza",90,130,240],["Tandoori Paneer Pizza",90,130,240],["Chilli Paneer Pizza",90,130,240]]},
+{n:"Chicken Pizza",c:P,i:[["Ch. Pizza",80,120,230],["Ch. Schezwan Pizza",90,130,240],["Ch. Tandoori Pizza",100,160,280],["Ch. Red Chilli Pizza",90,130,240],["Ch. Green Chilli Pizza",90,130,240],["Ch. Creami Cheese Pizza",100,160,280],["Ch. BBQ Pizza",100,160,280],["Italiano (Extra Chicken)",100,160,280],["Mexican",100,160,280]]},
+{n:"Special Pizza",c:P,i:[["Cheese Burst",N,220,320],["Garlic Stuff",N,130,240],["Kebab Ch. Pizza",170,250,250],["FM Special",100,160,280]]},
+{n:"Burger",c:["Price"],i:[["Veg Burger",70],["Ch. Burger",80],["Grill Ch. Burger",80],["Schezwan Burger",90],["Tandoori Burger",90],["Mexican Burger",90],["Chilli Burger",100],["Zinger Burger",100],["Zinger Overloaded",150],["FM Special Burger",100],["Paneer Burger",100],["Kabab Burger",100],["Spicy Burger",90]]},
+{n:"Sandwiches",c:["Price"],i:[["Veg Sand",60],["Ch. Sand",70],["Chick Mayonnaise Sand.",80],["Schezwan",80],["FM Special BBQ",80],["Tandoori Sand",80],["Peri Peri Sand",90],["Chilli Sandwich (Red Spicy)",90],["FM Special Sand",100]]},
+{n:"Tortilla",c:["Price"],i:[["Veg Tortilla",60],["Ch. Tortilla",70],["Paneer Tortilla",70],["Paneer Schezwan",80],["Paneer Tandoori",80],["Ch. Schezwan Tortilla",90],["Ch. Tandoori Tortilla",90],["Mexican Tortilla",90],["Chilli Spicy Tortilla",90],["FM Special Tortilla",100]]},
+{n:"Fries",c:["Price"],i:[["Salti Fries",60],["Peri Peri Fries",70],["Liquid Cheese Fries",90],["FM Special Fries",100],["FM Special Fries with Chicken",130],["Aaloo Tikki (4 Pcs.)",50],["Potato Smiley (10 Pcs.)",80]]},
+{n:"Ch. Fries Items",c:["5 Pc","10 Pc"],i:[["Ch. Nuggets",80,140],["Ch. Strips",80,140],["Ch. Popcorn",N,130],["Fish Nuggets",N,N]]},
+{n:"Cold Coffee",c:["Price"],i:[["Classic Cold Coffee (300ml)",60],["Cold Coffee with Ice Cream",80],["Chocolate Cold Coffee",80]]},
+{n:"Drinks",c:["Price"],i:[["Aabid Soda",15],["Campa Soda",10]]},
+{n:"Sweet",c:["Price"],i:[["Caramel (Soft)",30]]}
+];
+var $=function(i){return document.getElementById(i)},cart={},mode="Delivery",m=$("m"),q=$("q");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function lt(l){return (l.p+(l.ch?CH[l.sz]:0))*l.q}
+function tot(){var s=0,n=0;for(var k in cart){s+=lt(cart[k]);n+=cart[k].q}return[s,n]}
+function status(){var d=new Date(),h=d.getHours();var o=h>=15||h<2;var e=$("st");e.className="st "+(o?"o":"c");e.textContent=o?"● Open now · 3 PM – 2 AM":"● Closed now · Opens 3 PM"}
+function draw(){
+ var t=q.value.trim().toLowerCase(),h="",any=false;
+ D.forEach(function(s,k){
+  var b="";
+  if(s.combo){ if(t)return;
+   b=s.combo.map(function(c,j){var l=cart["c"+j];return '<div class="combo"><div><h3>'+c[0]+'</h3><p>'+c[2]+'</p><button data-c="'+j+'">Add'+(l?' ×'+l.q:'')+'</button></div><div class="p">₹'+c[1]+'</div></div>'}).join("");
+  }else{
+   var rows=s.i.map(function(x,i){return[x,i]}).filter(function(r){return !t||r[0][0].toLowerCase().indexOf(t)>-1||s.n.toLowerCase().indexOf(t)>-1});
+   if(!rows.length)return;
+   b='<div class="card">'+rows.map(function(r){var x=r[0],i=r[1];
+    return '<div class="row"><span class="nm">'+esc(x[0])+'</span><div class="pb">'+s.c.map(function(c,j){var v=x[j+1],l=cart[k+"-"+i+"-"+j];
+     return v==null?'<button disabled>'+(s.c.length>1?c+' ':'')+'–</button>':'<button data-k="'+k+'-'+i+'-'+j+'"'+(l?' class="in"':'')+'>'+(s.c.length>1?c+' ':'')+'₹'+v+(l?' ×'+l.q:'')+'</button>'}).join("")+'</div></div>'}).join("")+'</div>';
+  }
+  any=true;h+='<section id="s'+k+'"><h2>'+s.n+'</h2>'+b+'</section>';
+ });
+ m.innerHTML=h;$("e").style.display=any?"none":"block";bar();
+}
+function bar(){var t=tot();$("cb").style.display=t[1]?"block":"none";$("cbb").textContent="🛒 View Order · "+t[1]+" item"+(t[1]>1?"s":"")+" · ₹"+t[0]}
+m.addEventListener("click",function(ev){
+ var b=ev.target.closest("button");if(!b)return;
+ if(b.dataset.c!=null){var j=+b.dataset.c,c=D[0].combo[j],key="c"+j;if(cart[key])cart[key].q++;else cart[key]={n:c[0],sz:"",p:c[1],q:1,ch:false,pz:false}}
+ else if(b.dataset.k){var p=b.dataset.k.split("-"),s=D[p[0]],x=s.i[p[1]],j=+p[2],key=b.dataset.k;
+  if(cart[key])cart[key].q++;else cart[key]={n:x[0],sz:s.c.length>1?s.c[j]:"",p:x[j+1],q:1,ch:false,pz:s.c===P}}
+ else return;
+ draw();
+});
+D.forEach(function(s,k){var b=document.createElement("button");b.textContent=s.n;b.onclick=function(){q.value="";draw();var el=$("s"+k);if(el)el.scrollIntoView({behavior:"smooth"});[].forEach.call($("chips").children,function(c){c.classList.remove("on")});b.classList.add("on")};$("chips").appendChild(b)});
+q.addEventListener("input",draw);
+function render(){
+ var h="";
+ for(var k in cart){var l=cart[k];
+  h+='<div class="ln"><div class="t"><span>'+esc(l.n)+(l.sz?' ('+l.sz+')':'')+'</span><span>₹'+lt(l)+'</span></div><div class="b">'+(l.pz?'<label><input type="checkbox" data-x="'+k+'"'+(l.ch?' checked':'')+'> Extra cheese +₹'+CH[l.sz]+'</label>':'<span>₹'+l.p+' each</span>')+'<div class="q"><button data-d="'+k+'">−</button><b>'+l.q+'</b><button data-u="'+k+'">+</button></div></div></div>';}
+ $("lines").innerHTML=h;
+ var t=tot()[0],del=mode==="Delivery",ok=t>0;
+ $("sum").innerHTML='<div class="sum tt"><span>Total</span><span>₹'+t+'</span></div>';
+ $("ad").style.display=del?"block":"none";$("tb").style.display=del?"none":"block";
+ $("m1").className=del?"on":"";$("m2").className=del?"":"on";
+ var w="";if(del&&t<CFG.min){w="Minimum order for delivery is ₹"+CFG.min+". Add ₹"+(CFG.min-t)+" more, or choose Dine-in.";ok=false}
+ $("wn").textContent=w;$("go").disabled=!ok;
+ $("pay").style.display=CFG.upi?"block":"none";
+ var u=$("up");if(CFG.upi&&t>0){u.style.display="block";u.href="upi://pay?pa="+encodeURIComponent(CFG.upi)+"&pn=Food%20Munch&cu=INR&am="+t}else u.style.display="none";
+ if(!tot()[1]){$("ov").style.display="none"}
+ bar();
+}
+$("cbb").onclick=function(){$("ov").style.display="block";render()};
+$("cx").onclick=function(){$("ov").style.display="none";draw()};
+$("m1").onclick=function(){mode="Delivery";render()};$("m2").onclick=function(){mode="Dine-in";render()};
+$("lines").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
+ var u=b.dataset.u,d=b.dataset.d;if(u)cart[u].q++;if(d){cart[d].q--;if(cart[d].q<1)delete cart[d]}render()});
+$("lines").addEventListener("change",function(ev){var k=ev.target.dataset.x;if(k){cart[k].ch=ev.target.checked;render()}});
+$("go").onclick=function(){
+ var nm=$("nm").value.trim(),ph=$("ph").value.trim(),del=mode==="Delivery",ad=$("ad").value.trim();
+ if(!nm||!ph){$("wn").textContent="Please enter your name and phone number.";return}
+ if(del&&!ad){$("wn").textContent="Please enter your delivery address.";return}
+ var L=["*New Order – Food Munch*","Type: "+mode,"Name: "+nm,"Phone: "+ph];
+ if(del)L.push("Address: "+ad);else if($("tb").value.trim())L.push("Table: "+$("tb").value.trim());
+ L.push("");var n=1;for(var k in cart){var l=cart[k];L.push(n++ +". "+l.q+" x "+l.n+(l.sz?" ("+l.sz+")":"")+(l.ch?" + Extra Cheese":"")+" – ₹"+lt(l))}
+ L.push("","*Total: ₹"+tot()[0]+"*","Payment: "+(CFG.upi?$("pay").value:"Cash"));
+ if($("nt").value.trim())L.push("Note: "+$("nt").value.trim());
+ var u="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(L.join("\n"));
+ if(!window.open(u,"_blank"))location.href=u;
+};
+status();draw();
+</script>
+</body>
+</html>
